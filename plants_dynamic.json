@@ -488,6 +488,12 @@
       "Northeastern US",
       "Midwestern US"
     ],
+    "Autofill image paths": [
+      "Agastache scrophulariifolia2.png"
+    ],
+    "Autofill image credits": [
+      "prairiemoon.com"
+    ],
     "Hosted Butterflies and Moths": "Summer Azure; Splendid Brass Looper; Bold-Feathered Grass Moth; Stalk Borer",
     "Sunlight": [
       "Sun",
@@ -2236,6 +2242,35 @@
     ],
     "Latin name": "Baptisia tinctoria"
   },
+  "Baptisia 'Solar Flare'": {
+    "Common name": "Yellow Indigo 'Solar Flare'",
+    "Height": "4 ft",
+    "plantType": [
+      "Herbaceous perennial"
+    ],
+    "Ecoregion": "58,59,82,83,84",
+    "Native Range": [
+      "Cultivar",
+      "Eastern US"
+    ],
+    "Autofill image paths": [
+      "baptisia_tinctoria-Solar Flare.png"
+    ],
+    "Autofill image credits": [
+      "https://www.chicagobotanic.org/"
+    ],
+    "Sunlight": [
+      "Sun"
+    ],
+    "Moisture": [
+      "Medium",
+      "Dry"
+    ],
+    "Bloom time": [
+      "Jun"
+    ],
+    "Latin name": "Baptisia 'Solar Flare'"
+  },
   "Blephilia ciliata": {
     "Common name": "Downy Wood Mint",
     "Height": "1 ft",
@@ -3600,6 +3635,12 @@
       "Eastern US",
       "Midwestern US"
     ],
+    "Autofill image paths": [
+      "doellingeria_umbellata.png"
+    ],
+    "Autofill image credits": [
+      "prairiemoon.com"
+    ],
     "Hosted Butterflies and Moths": "Unspotted Looper Moth; Wide-Striped Leaf Roller; Carmenta corni; Harris' Checkerspot; Silvery Checkerspot; Brown Hooded Owlet; Gray Hooded Owlet; Rusted Paint; Dark-Spotted Looper Moth; Lost Sallow; Goldenrod Gall Moth; Black Arches; Aster Borer; Pearl Crescent; Darling Mamestra; Striped Garden Caterpillar Moth",
     "Sunlight": [
       "Sun",
@@ -4186,6 +4227,12 @@
       "Northeastern US",
       "Southeastern US"
     ],
+    "Autofill image paths": [
+      "eurybia_divaricata.jpeg"
+    ],
+    "Autofill image credits": [
+      "K. Elbert"
+    ],
     "Bumblebees": 1,
     "Pollen Source": "American Bumble Bee, Golden Northern Bumblebee, Northern Aster Miner, Canada miner, Shiny-tailed Goldenrod Miner, Andrena (Cnemidandrena) robervalensis, Dull-tailed Goldenrod Miner, Orange-legged Furrow Bee, Band-footed Sweat Bee, Wide-mouthed Sweat Bee, Bristle Sweat Bee, White-haired Golden Sweat Bee, Densely Punctured Sweat Bee, Hairy Metallic-Sweat Bee, Truncate Sweat Bee, Short Leafcutter Bee, Frigid Leafcutter Bee, Frugal Leafcutter Bee, Unarmed Leafcutter Bee, Broad-handed Leafcutter Bee, Silver-tailed Petalcutter, Golden-tailed Leafcutter Bee, Drury?s Longhorn",
     "Hosted Butterflies and Moths": "Wide-Striped Leaf Roller; Two-Spotted Dichomeris; Dichomeris levisella; Gray-Dusted Sallow; Northern Flower Moth",
@@ -4360,6 +4407,12 @@
       "(84) Atlantic Coastal Pine Barrens",
       "Northeastern US",
       "East Coast US"
+    ],
+    "Autofill image paths": [
+      "eutrochium_dubium.png"
+    ],
+    "Autofill image credits": [
+      "https://wildseedproject.net/"
     ],
     "Bumblebees": 1,
     "Pollen Source": "Yellow-banded Bumblebee, Half-black Bumblebee",
@@ -5704,6 +5757,36 @@
     ],
     "Latin name": "Heuchera micrantha 'Lime Marmalade'"
   },
+  "Hibiscus coccineus": {
+    "Common name": "Scarlet Swamp Mallow",
+    "Height": "4-10 ft",
+    "plantType": [
+      "Herbaceous perennial"
+    ],
+    "Native Range": [
+      "Southeastern US"
+    ],
+    "Autofill image paths": [
+      "hibiscus_coccineus.png"
+    ],
+    "Autofill image credits": [
+      "Missouri Botanical Garden"
+    ],
+    "Hosted Butterflies and Moths": "Saddleback Caterpillar Moth; Eight-Spot Moth; The Nutmeg; Yellow Scallop Moth; Tropical Anomis Moth; Velvetbean Caterpillar Moth; Io Moth; Hazel Tumbler; Common Checkered-Skipper; Tobacco Budworm Moth; Lesser Cornstalk Borer; Spiny Oak-Slug Moth; Pearly Wood-Nymph; Subterranean Dart; Corn Earworm Moth; Green Cloverworm Bomolocha; Fall Webworm; Glossy Black Idia; Southern Flannel Moth; White-Marked Tussock Moth; Stalk Borer; Hibiscus-leaf Caterpillar Moth; Beet Army Worm; Fall Armyworm Moth; Yellow-Striped Armyworm Moth; Gray Hairstreak; Exposed Bird-Dropping Moth; Evergreen Bagworm Moth",
+    "Sunlight": [
+      "Sun",
+      "Part Sun"
+    ],
+    "Moisture": [
+      "Wet"
+    ],
+    "Bloom time": [
+      "Jul",
+      "Aug",
+      "Sep"
+    ],
+    "Latin name": "Hibiscus coccineus"
+  },
   "Hibiscus laevis": {
     "Common name": "Smooth Rose Mallow",
     "Height": "5 ft",
@@ -6769,6 +6852,12 @@
       "Northeastern US",
       "Midwestern US",
       "Southeastern US"
+    ],
+    "Autofill image paths": [
+      "lobelia_siphilitica.jpeg"
+    ],
+    "Autofill image credits": [
+      "K. Elbert"
     ],
     "Hosted Butterflies and Moths": "Red-Banded Leafroller Moth; Pink-Washed Looper Moth; Plevie's Aquatic Moth; Dark-Spotted Palthis; Spotted Cut-Worm; Greater Black-Letter Dart",
     "Sunlight": [
@@ -7975,6 +8064,12 @@
       "Midwestern US",
       "Southeastern US"
     ],
+    "Autofill image paths": [
+      "parthenium_integrifolium.jpeg"
+    ],
+    "Autofill image credits": [
+      "K.Elbert"
+    ],
     "Key Host Plant": [
       "K"
     ],
@@ -8971,7 +9066,7 @@
       "Southeastern US"
     ],
     "Autofill image paths": [
-      "pynanthemum_muticum.png"
+      "pycnanthemum_muticum.png"
     ],
     "Autofill image credits": [
       "prairiemoon.com"
@@ -9215,6 +9310,12 @@
     "Native Range": [
       "Mid-Atlantic US",
       "Southeastern US"
+    ],
+    "Autofill image paths": [
+      "rudbeckia_fulgida.png"
+    ],
+    "Autofill image credits": [
+      "prairiemoon.com"
     ],
     "Key Host Plant": [
       "Lepidoptera",
@@ -9762,6 +9863,12 @@
       "Midwestern US",
       "Southeastern US"
     ],
+    "Autofill image paths": [
+      "scutellaria_incana.jpeg"
+    ],
+    "Autofill image credits": [
+      "K. Elbert"
+    ],
     "Hosted Butterflies and Moths": "Verbena Bud Moth; Skullcap Skeletonizer",
     "Sunlight": [
       "Sun",
@@ -10199,6 +10306,9 @@
       "Northeastern US",
       "Eastern US"
     ],
+    "Autofill image paths": [
+      "solidago_bicolor.jpeg"
+    ],
     "Key Host Plant": [
       "Lepidoptera",
       "Specialist Bees"
@@ -10317,6 +10427,12 @@
       "(84) Atlantic Coastal Pine Barrens",
       "Eastern US",
       "Midwestern US"
+    ],
+    "Autofill image paths": [
+      "solidago_flexicaulis.png"
+    ],
+    "Autofill image credits": [
+      "prairiemoon.com"
     ],
     "Key Host Plant": [
       "Lepidoptera",
@@ -10477,6 +10593,12 @@
       "(84) Atlantic Coastal Pine Barrens",
       "Northeastern US",
       "Southeastern US"
+    ],
+    "Autofill image paths": [
+      "solidago_odora.png"
+    ],
+    "Autofill image credits": [
+      "prairiemoon.com"
     ],
     "Key Host Plant": [
       "Lepidoptera",
@@ -12415,6 +12537,12 @@
       "Northeastern US",
       "Southeastern US"
     ],
+    "Autofill image paths": [
+      "vernonia_noveboracensis.jpeg"
+    ],
+    "Autofill image credits": [
+      "K. Elbert"
+    ],
     "Key Host Plant": [
       "Specialist Bees"
     ],
@@ -12808,6 +12936,12 @@
       "Northeastern US",
       "Midwestern US",
       "Southeastern US"
+    ],
+    "Autofill image paths": [
+      "Zizia aurea.png"
+    ],
+    "Autofill image credits": [
+      "K. Elbert"
     ],
     "Key Host Plant": [
       "K"
@@ -18336,6 +18470,12 @@
       "Northeastern US",
       "Midwestern US",
       "Southeastern US"
+    ],
+    "Autofill image paths": [
+      "viburnum_dentatum.png"
+    ],
+    "Autofill image credits": [
+      "mtcubacenter.org"
     ],
     "Hosted Butterflies and Moths": "Olive-and-Black Carpet; Saddleback Caterpillar Moth; Distinct Quaker; Acleris placidana; \"North American\" Schaller's Acleris; The Green Marvel; Gray Dagger; Smeared Dagger; Purple-Crested Slug; Pale-Banded Dart; White-Lined Leafroller Moth; Miranda Underwing; Anacampsis rhoifructella; Celery Looper Moth; Crowned Anania; Common Gray; Variable Antepione; Spotted Apatelodes; Wide-Striped Leaf Roller; Fruit-Tree Leafroller Moth; Exotic Leafroller Moth; Omnivorous Leafroller Moth; Rose Tortrix; Hickory Leafroller; Gray-Banded Leafroller Moth; Red-Banded Leafroller Moth; Large Looper Moth; Io Moth; Brown Scoopwing; Henry's Elfin; Promethea Silkmoth; Maple Prominent; Spring Azure; Summer Azure; Cherry Gall Azure; Spring Dead-Leaf Roller Moth; Reticulated Fruitworm Moth; Parallel-Banded Leafroller; Oblique-Banded Leafroller Moth; Coleophora viburniella; Norman's Quaker; Azalea Sphinx; Imperial Moth; Elm Spanworm Moth; Sloping Sallow; The Autumnal Moth; Linden Looper Moth; Least-Marked Euchlaena; Ochre Euchlaena; Sharp-Lined Powder Moth; Ferruginous Eulia; The Baltimore; Common Eupithacia; Tawny Eupithecia; Satyr Pug; White Spot Pug; American Angle Shades; Browntail Moth; Morrison's Sallow; Great Brown Dart; Curved-Tooth Geometer; Viburnum Glyptocera; Banded Tussock Moth; Harris's Three-Spot; Spotted Apple Budworm; Snowberry Clearwing; Hummingbird Clearwing; Cecropia Silkmoth; Green Cloverworm Bomolocha; Fall Webworm; Pale-Winged Gray; Bent-Line Gray; Intractable Quaker; Bridled Arches; White Spring Moth; Brick Dart; Spongy Moth; Common Lytrosis; Gold-Striped Leaftier Moth; Southern Flannel Moth; Canadian Melanolphia; Unsalted Sallow; Footpath Sallow; Confused Woodgrain; Bicolored Woodgrain; Red-Humped Caterpillar; Serviceberry Leafroller; Olethreutes diallacta; Winter Moth; Rose Hooktip; Manto Tussock Moth; White-Marked Tussock Moth; Pale Viburnum Geometer; Yellow-Veined Geometer; Orthofidonia tinctaria; Ruby Quaker; Dusky Leafroller; Jeweled Tail Slug Moth; Three-Lined Leafroller Moth; Blinded Sphinx; Brown Angle Shades; Hollow-Spotted Plagodis; American Barred Umber; Tufted Apple-Bud Moth; Common Tan Wave; Purple Arches; Large Maple Spanworm Moth; Isabella Tiger Moth; Chestnut Schizura; Morning-Glory Prominent; Sparganothis Fruitworm Moth; Darling Mamestra; Lesser Viburnum Clearwing; Viburnum Borer; White Slant-Line; Evergreen Bagworm Moth; Crocus Geometer; Spotted Cut-Worm; Greater Black-Letter Dart; Horrid Zale; Leopard Moth",
     "Sunlight": [
