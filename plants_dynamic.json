@@ -4088,6 +4088,12 @@
       "Midwestern US",
       "Southeastern US"
     ],
+    "Autofill image paths": [
+      "eupatorium_hyssopifolium.png"
+    ],
+    "Autofill image credits": [
+      "prairiemoon.com"
+    ],
     "Key Host Plant": [
       "K"
     ],
@@ -4159,6 +4165,12 @@
     "Native Range": [
       "Midwestern US",
       "Southeastern US"
+    ],
+    "Autofill image paths": [
+      "eupatorium_serotinum.png"
+    ],
+    "Autofill image credits": [
+      "prairiemoon.com"
     ],
     "Key Host Plant": [
       "K"
@@ -4372,6 +4384,12 @@
       "Northeastern US",
       "Midwestern US",
       "Southeastern US"
+    ],
+    "Autofill image paths": [
+      "euthamia_graminifolia.png"
+    ],
+    "Autofill image credits": [
+      "prairiemoon.com"
     ],
     "Key Host Plant": [
       "Specialist Bees"
@@ -9425,6 +9443,12 @@
       "(84) Atlantic Coastal Pine Barrens",
       "US Native"
     ],
+    "Autofill image paths": [
+      "rudbeckia_lacianata.png"
+    ],
+    "Autofill image credits": [
+      "prairiemoon.com"
+    ],
     "Key Host Plant": [
       "Lepidoptera",
       "Specialist Bees"
@@ -10308,6 +10332,9 @@
     ],
     "Autofill image paths": [
       "solidago_bicolor.jpeg"
+    ],
+    "Autofill image credits": [
+      "K. Elbert"
     ],
     "Key Host Plant": [
       "Lepidoptera",
@@ -14201,6 +14228,12 @@
       "Midwestern US",
       "Southeastern US",
       "Southwestern US"
+    ],
+    "Autofill image paths": [
+      "schizachyrium_scoparium.jpg"
+    ],
+    "Autofill image credits": [
+      "K. Elbert"
     ],
     "Key Host Plant": [
       "K"
