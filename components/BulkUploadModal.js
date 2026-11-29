@@ -4,7 +4,7 @@ import Modal from './Modal';
 import Button from './Button';
 import { ErrorMessage } from './FormInput';
 import { parseBulkInput } from '@/lib/bulkPlantImport';
-import { findData, buildAutofillUpdates } from '@/lib/plantAutofill';
+import { findData, buildAutofillUpdates, normalizeName } from '@/lib/plantAutofill';
 import { entrySignature } from '@/lib/autofillDb';
 import styles from './BulkUploadModal.module.css';
 
@@ -15,7 +15,7 @@ const EXAMPLE = 'Common Milkweed\tAsclepias syriaca\nWild Bergamot\tMonarda fist
 // even under a different common name), otherwise its common name. Cultivars
 // stay distinct by carrying their cultivar in the scientific name, e.g.
 // "Actaea racemosa 'Black Beauty'" vs "Actaea racemosa".
-const norm = (s) => (s || '').trim().toLowerCase();
+const norm = normalizeName;
 const identityKey = (item) => norm(item.scientificName) || norm(item.commonName);
 
 // Empty plant scaffold matching the manual "Add Plant" flow.
