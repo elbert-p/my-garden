@@ -4505,6 +4505,12 @@
       "Midwestern US",
       "Midatlantic US"
     ],
+    "Autofill image paths": [
+      "eutrochium_maculatum.png"
+    ],
+    "Autofill image credits": [
+      "prairiemoon.com"
+    ],
     "Bumblebees": 1,
     "Pollen Source": "Yellow-banded Bumblebee, Half-black Bumblebee",
     "Hosted Butterflies and Moths": "Garden Tiger Moth; Morning-Glory Plume Moth; Common Eupithacia; Plain Plume Moth; Bold-Feathered Grass Moth; Eupatorium Plume Moth; Joe-Pye Weed Borer; Paralobesia rhoifructana; Red Groundling; Ruby Tiger Moth; Lined Ruby Tiger Moth; Iva Flower Moth",
@@ -19338,7 +19344,7 @@
     ],
     "Ecoregion": 58,
     "Native Range": [
-      "MA Native (58) Northeastern Highlands",
+      "(58) Northeastern Highlands",
       "Eastern US",
       "Southeastern US",
       "Southwestern US"
