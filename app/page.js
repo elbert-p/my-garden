@@ -4,16 +4,16 @@ import { useRouter } from 'next/navigation';
 import { FiPlus, FiShare2, FiEye, FiMenu, FiMove } from 'react-icons/fi';
 import { useAuth, SHARE_INTENT_KEY } from '@/context/AuthContext';
 import {
-  getGardens, createGarden, getPlants, getSavedGardens,
+  getGardens, createGarden, getSavedGardens,
   getRecentlyViewedGardens, getProfileVisibility, updateProfileVisibility,
-  copyGardenWithPlants, applyManualOrder,
+  copyGardenWithPlants, applyManualOrder, getGardensByIds, getPlantCounts,
+  getSharedPlantCounts, getLocalPlantCounts, getCachedHomeData, preloadGarden, cancelQueuedPreloads,
 } from '@/lib/dataService';
 import { uploadImage } from '@/lib/imageStorage';
 import {
   getLocalSavedGardens, getLocalRecentlyViewed,
   getCopyGardenSource, clearCopyGardenSource,
 } from '@/lib/clipboardStorage';
-import { getSharedGardenInfo, getSharedGardenPlants } from '@/lib/dataService';
 import { FEATURED_SECTIONS } from '@/lib/featuredGardens';
 import NavBar from '@/components/NavBar';
 import ItemGrid, { ItemGridSection } from '@/components/ItemGrid';
@@ -31,22 +31,59 @@ const DEFAULT_GARDEN_IMAGE = '/default-garden.jpg';
 // own `columns`. Narrow screens still collapse to fewer columns via auto-fill.
 const FEATURED_COLUMNS = 5;
 
+// A garden listed in more than one section is only fetched once.
+const FEATURED_IDS = [...new Set(FEATURED_SECTIONS.flatMap(s => s.gardenIds))];
+
+// Sections in FEATURED_SECTIONS order; missing/private gardens are skipped.
+const buildFeaturedSections = (gardensById) => FEATURED_SECTIONS.map(section => ({
+  title: section.title,
+  columns: section.columns,
+  gardens: section.gardenIds.map(id => gardensById.get(id)).filter(Boolean),
+}));
+
+// Page state for a set of loaded lists, with each section's manual order applied.
+const toHomeState = ({ gardens, featuredById, saved, recent, visibility }) => ({
+  gardens: applyManualOrder(gardens, visibility.createdOrder),
+  featuredSections: buildFeaturedSections(featuredById),
+  savedGardens: applyManualOrder(saved, visibility.savedOrder),
+  recentGardens: applyManualOrder(recent, visibility.recentOrder),
+  profileVisibility: visibility,
+});
+
+// Tiles preload what they link to once they're on screen, so opening a garden
+// is instant. Featured/saved/recent tiles open the shared view.
+const preloadSharedGarden = (id) => preloadGarden(id);
+
 export default function Home() {
   const { user, isInitialized, isMigrating, isAuthenticated } = useAuth();
   const router = useRouter();
 
+  // On a revisit everything this page shows is usually already in memory:
+  // render it straight away, and refresh it in the background (see loadData).
+  const [initial] = useState(() => {
+    const cached = isInitialized && !isMigrating ? getCachedHomeData(user?.id, FEATURED_IDS) : null;
+    return cached && {
+      ...toHomeState(cached),
+      plantCounts: cached.counts,
+      sharedPlantCounts: cached.sharedCounts,
+    };
+  });
+
   // Data
-  const [gardens, setGardens] = useState([]);
+  const [gardens, setGardens] = useState(initial?.gardens ?? []);
   // [{ title, gardens: [...] }] — mirrors FEATURED_SECTIONS, minus missing gardens
-  const [featuredSections, setFeaturedSections] = useState([]);
-  const [savedGardens, setSavedGardens] = useState([]);
-  const [recentGardens, setRecentGardens] = useState([]);
-  const [plantCounts, setPlantCounts] = useState({});
-  const [isLoading, setIsLoading] = useState(true);
+  const [featuredSections, setFeaturedSections] = useState(initial?.featuredSections ?? []);
+  const [savedGardens, setSavedGardens] = useState(initial?.savedGardens ?? []);
+  const [recentGardens, setRecentGardens] = useState(initial?.recentGardens ?? []);
+  // Badges: own gardens count every plant; featured/saved/recent tiles open
+  // the shared view, so they count only the plants visitors see.
+  const [plantCounts, setPlantCounts] = useState(initial?.plantCounts ?? {});
+  const [sharedPlantCounts, setSharedPlantCounts] = useState(initial?.sharedPlantCounts ?? {});
+  const [isLoading, setIsLoading] = useState(!initial);
   const [searchQuery, setSearchQuery] = useState('');
 
   // Visibility / privacy
-  const [profileVisibility, setProfileVisibility] = useState({
+  const [profileVisibility, setProfileVisibility] = useState(initial?.profileVisibility ?? {
     hiddenCreatedIds: [], visibleSavedIds: [], visibleRecentIds: [],
     createdOrder: [], savedOrder: [], recentOrder: [],
   });
@@ -74,118 +111,81 @@ export default function Home() {
   const [copySource, setCopySource] = useState(null);
   const [isCopying, setIsCopying] = useState(false);
 
-  // Load all data
+  // Load all data. On a revisit the page is already showing cached data, and
+  // this refreshes it: created/saved/recent/visibility are always refetched
+  // (so gardens made on another device show up), the rest comes from the
+  // cache unless it's missing.
   useEffect(() => {
+    if (!isInitialized || isMigrating) return;
+    const userId = user?.id;
+    let cancelled = false;
+
     const loadData = async () => {
-      if (!isInitialized || isMigrating) return;
-
       try {
-        // Load created gardens
-        const result = await getGardens(user?.id);
-        setGardens(result);
+        // Signed-out users keep saved/recent garden ids locally; they're looked
+        // up together with the featured gardens (handpicked, shown to everyone).
+        const localSavedIds = userId ? [] : getLocalSavedGardens();
+        const localRecentIds = userId ? [] : getLocalRecentlyViewed().slice(0, 10).map(e => e.id);
 
-        // Load featured gardens (handpicked, shown to everyone).
-        // Order follows FEATURED_SECTIONS; missing/private gardens are skipped.
-        // A garden listed in more than one section is only fetched once.
-        const featuredById = new Map();
-        const loadedSections = [];
-        for (const section of FEATURED_SECTIONS) {
-          const sectionGardens = [];
-          for (const id of section.gardenIds) {
-            if (!featuredById.has(id)) {
-              try {
-                const info = await getSharedGardenInfo(id);
-                if (info?.garden) featuredById.set(id, info.garden);
-              } catch { /* skip */ }
-            }
-            const garden = featuredById.get(id);
-            if (garden) sectionGardens.push(garden);
-          }
-          loadedSections.push({
-            title: section.title,
-            columns: section.columns,
-            gardens: sectionGardens,
-          });
-        }
-        setFeaturedSections(loadedSections);
-        const loadedFeatured = [...featuredById.values()];
+        // None of these depend on each other, so they all load at once.
+        const [created, gardensById, saved, recent, visibility] = await Promise.all([
+          getGardens(userId, { refresh: true }),
+          getGardensByIds([...FEATURED_IDS, ...localSavedIds, ...localRecentIds]).catch(() => new Map()),
+          userId ? getSavedGardens(userId) : null,
+          userId ? getRecentlyViewedGardens(userId) : null,
+          // Section orders: from the DB when signed in, localforage otherwise.
+          getProfileVisibility(userId),
+        ]);
+        if (cancelled) return;
 
-        // Load saved gardens
-        let loadedSaved = [];
-        if (user?.id) {
-          loadedSaved = await getSavedGardens(user.id);
-          setSavedGardens(loadedSaved);
-        } else {
-          // For non-logged-in, load from localStorage and fetch garden info
-          const localSavedIds = getLocalSavedGardens();
-          for (const id of localSavedIds) {
-            try {
-              const info = await getSharedGardenInfo(id);
-              if (info?.garden) loadedSaved.push(info.garden);
-            } catch { /* skip */ }
-          }
-          setSavedGardens(loadedSaved);
-        }
-
-        // Load recently viewed
-        let loadedRecent = [];
-        if (user?.id) {
-          loadedRecent = await getRecentlyViewedGardens(user.id);
-          setRecentGardens(loadedRecent);
-        } else {
-          const localRecent = getLocalRecentlyViewed();
-          for (const entry of localRecent.slice(0, 10)) {
-            try {
-              const info = await getSharedGardenInfo(entry.id);
-              if (info?.garden) loadedRecent.push(info.garden);
-            } catch { /* skip */ }
-          }
-          setRecentGardens(loadedRecent);
-        }
-
-        // Load visibility settings (includes section orders) and apply orders to loaded lists.
-        // Unauth users get their orders from localforage; auth users from the DB.
-        const vis = await getProfileVisibility(user?.id);
-        setProfileVisibility(vis);
-        setGardens(prev => applyManualOrder(prev, vis.createdOrder));
-        setSavedGardens(prev => applyManualOrder(prev, vis.savedOrder));
-        setRecentGardens(prev => applyManualOrder(prev, vis.recentOrder));
-
+        const pick = (ids) => ids.map(id => gardensById.get(id)).filter(Boolean);
+        const state = toHomeState({
+          gardens: created,
+          featuredById: gardensById,
+          saved: saved ?? pick(localSavedIds),
+          recent: recent ?? pick(localRecentIds),
+          visibility,
+        });
+        setGardens(state.gardens);
+        setFeaturedSections(state.featuredSections);
+        setSavedGardens(state.savedGardens);
+        setRecentGardens(state.recentGardens);
+        setProfileVisibility(state.profileVisibility);
         setIsLoading(false);
 
-        // Load plant counts in background for all sections
-        const counts = {};
-        for (const garden of result) {
-          try {
-            const plants = await getPlants(garden.id, user?.id);
-            counts[garden.id] = plants.length;
-          } catch { /* skip */ }
-        }
-        setPlantCounts({ ...counts });
-
-        // Load counts for saved & recently viewed gardens (shared endpoint)
-        const sharedIds = new Set();
-        [...loadedFeatured, ...loadedSaved, ...loadedRecent].forEach(g => {
-          if (!counts[g.id]) sharedIds.add(g.id);
-        });
-        const sharedCounts = {};
-        for (const id of sharedIds) {
-          try {
-            const plants = await getSharedGardenPlants(id);
-            sharedCounts[id] = plants.length;
-          } catch { /* skip */ }
-        }
-        if (Object.keys(sharedCounts).length > 0) {
-          setPlantCounts(prev => ({ ...prev, ...sharedCounts }));
-        }
+        // Badge counts: one request each for whatever isn't cached yet. A
+        // signed-out user's own gardens are local, so they're counted locally.
+        const createdIds = state.gardens.map(g => g.id);
+        const sharedIds = [
+          ...gardensById.keys(),
+          ...state.savedGardens.map(g => g.id),
+          ...state.recentGardens.map(g => g.id),
+        ];
+        const [ownCounts, sharedCounts] = await Promise.all([
+          userId ? getPlantCounts(createdIds) : getLocalPlantCounts(createdIds),
+          getSharedPlantCounts(sharedIds),
+        ]);
+        if (cancelled) return;
+        setPlantCounts(ownCounts);
+        setSharedPlantCounts(sharedCounts);
       } catch (e) {
         console.error('Failed to load:', e);
-        setIsLoading(false);
+        if (!cancelled) setIsLoading(false);
       }
     };
 
     loadData();
+    return () => { cancelled = true; };
   }, [user?.id, isInitialized, isMigrating]);
+
+  // Don't keep preloading gardens whose tiles are no longer on screen.
+  useEffect(() => () => cancelQueuedPreloads(), []);
+
+  // A signed-out user's own gardens are local, so there's nothing to preload.
+  const preloadOwnGarden = useMemo(
+    () => (user?.id ? (id) => preloadGarden(id, user.id) : undefined),
+    [user?.id]
+  );
 
   // Check for copy-garden source on mount
   useEffect(() => {
@@ -512,6 +512,7 @@ export default function Home() {
                   onReorder={(ids) => handleSectionReorder('created', ids)}
                   initialDragId={rearrangeMode && pendingDrag?.section === 'created' ? pendingDrag.id : undefined}
                   onLongPress={!privacyMode ? (id) => startRearrangeMode({ section: 'created', id }) : undefined}
+                  onItemVisible={preloadOwnGarden}
                 />
               ) : (
                 <p className={styles.sectionEmpty}>
@@ -535,7 +536,8 @@ export default function Home() {
                   getItemImage={(g) => g.image || DEFAULT_GARDEN_IMAGE}
                   fallbackImage={DEFAULT_GARDEN_IMAGE}
                   getItemName={(g) => g.name}
-                  getItemBadge={!privacyMode && !rearrangeMode ? (g) => plantCounts[g.id] != null ? plantCounts[g.id] : null : undefined}
+                  getItemBadge={!privacyMode && !rearrangeMode ? (g) => sharedPlantCounts[g.id] ?? null : undefined}
+                  onItemVisible={preloadSharedGarden}
                 />
               </ItemGridSection>
             ))}
@@ -550,7 +552,7 @@ export default function Home() {
                   getItemImage={(g) => g.image || DEFAULT_GARDEN_IMAGE}
                   fallbackImage={DEFAULT_GARDEN_IMAGE}
                   getItemName={(g) => g.name}
-                  getItemBadge={!privacyMode && !rearrangeMode ? (g) => plantCounts[g.id] != null ? plantCounts[g.id] : null : undefined}
+                  getItemBadge={!privacyMode && !rearrangeMode ? (g) => sharedPlantCounts[g.id] ?? null : undefined}
                   selectionMode={privacyMode}
                   selectedIds={savedSelectedIds}
                   onToggleSelection={(id) => togglePrivacySelection(id, 'saved')}
@@ -558,6 +560,7 @@ export default function Home() {
                   onReorder={(ids) => handleSectionReorder('saved', ids)}
                   initialDragId={rearrangeMode && pendingDrag?.section === 'saved' ? pendingDrag.id : undefined}
                   onLongPress={!privacyMode ? (id) => startRearrangeMode({ section: 'saved', id }) : undefined}
+                  onItemVisible={preloadSharedGarden}
                 />
               ) : (
                 <p className={styles.sectionEmpty}>
@@ -576,7 +579,7 @@ export default function Home() {
                   getItemImage={(g) => g.image || DEFAULT_GARDEN_IMAGE}
                   fallbackImage={DEFAULT_GARDEN_IMAGE}
                   getItemName={(g) => g.name}
-                  getItemBadge={!privacyMode && !rearrangeMode ? (g) => plantCounts[g.id] != null ? plantCounts[g.id] : null : undefined}
+                  getItemBadge={!privacyMode && !rearrangeMode ? (g) => sharedPlantCounts[g.id] ?? null : undefined}
                   selectionMode={privacyMode}
                   selectedIds={recentSelectedIds}
                   onToggleSelection={(id) => togglePrivacySelection(id, 'recent')}
@@ -584,6 +587,7 @@ export default function Home() {
                   onReorder={(ids) => handleSectionReorder('recent', ids)}
                   initialDragId={rearrangeMode && pendingDrag?.section === 'recent' ? pendingDrag.id : undefined}
                   onLongPress={!privacyMode ? (id) => startRearrangeMode({ section: 'recent', id }) : undefined}
+                  onItemVisible={preloadSharedGarden}
                 />
               ) : (
                 <p className={styles.sectionEmpty}>

@@ -1,7 +1,7 @@
 'use client';
 import { createContext, useContext, useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import { getSharedProfileData, getSharedGardenPlants } from '@/lib/dataService';
+import { getSharedProfileData } from '@/lib/dataService';
 
 const SharedProfileContext = createContext();
 
@@ -28,26 +28,9 @@ export function SharedProfileProvider({ children }) {
         setCreatedGardens(data.createdGardens);
         setSavedGardens(data.savedGardens);
         setRecentGardens(data.recentGardens);
+        // Counts of visible plants come with the profile, in the same request
+        setPlantCounts(data.plantCounts);
         setIsLoading(false);
-
-        // Load visible plant counts in background
-        const allGardens = [...data.createdGardens, ...data.savedGardens, ...data.recentGardens];
-        const seen = new Set();
-        const counts = {};
-        for (const garden of allGardens) {
-          if (seen.has(garden.id)) continue;
-          seen.add(garden.id);
-          try {
-            const plants = await getSharedGardenPlants(garden.id);
-            const hiddenIds = garden.customization?.hiddenPlantIds || [];
-            counts[garden.id] = hiddenIds.length > 0
-              ? plants.filter(p => !hiddenIds.includes(p.id)).length
-              : plants.length;
-          } catch { /* skip */ }
-        }
-        if (isMounted && Object.keys(counts).length > 0) {
-          setPlantCounts(counts);
-        }
       } catch (e) {
         if (!isMounted) return;
         console.error('Failed to load shared profile:', e);

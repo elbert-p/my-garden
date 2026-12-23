@@ -53,6 +53,9 @@ export default function ItemGrid({
   // Long-press to enter rearrange mode (normal mode only).
   // Receives the long-pressed item id so the parent can prime an immediate drag.
   onLongPress,
+  // Called with a tile's id whenever it comes on screen (normal mode only),
+  // e.g. to preload the page the tile links to.
+  onItemVisible,
 }) {
   // Width of one grid track at the reference content width. Hoisted out of
   // gridStyle because the srcset `sizes` below needs the same number.
@@ -189,6 +192,25 @@ export default function ItemGrid({
     setDraggingId(getItemId(item));
   };
 
+  // ===== On-screen reporting (normal mode only) =====
+  const gridRef = useRef(null);
+  const onItemVisibleRef = useRef(onItemVisible);
+  onItemVisibleRef.current = onItemVisible;
+  const reportsVisibility = !!onItemVisible;
+
+  // Re-observes whenever the tiles are re-rendered as different elements.
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!reportsVisibility || !grid || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) onItemVisibleRef.current?.(entry.target.dataset.itemId);
+      }
+    });
+    grid.querySelectorAll('[data-item-id]').forEach((tile) => observer.observe(tile));
+    return () => observer.disconnect();
+  }, [reportsVisibility, items, sortGroups, rearrangeMode, selectionMode]);
+
   // ===== Long-press detection (normal mode only) =====
   const longPressTimerRef = useRef(null);
   const longPressFiredRef = useRef(false);
@@ -320,6 +342,7 @@ export default function ItemGrid({
       <Link
         key={id}
         href={`${linkPrefix}/${id}`}
+        data-item-id={reportsVisibility ? id : undefined}
         className={`${styles.item} ${isDimmed ? styles.itemDimmed : ''}`}
         onPointerDown={onLongPress ? (e) => handleLongPressDown(e, item) : undefined}
         onPointerMove={onLongPress ? handleLongPressMove : undefined}
@@ -352,7 +375,7 @@ export default function ItemGrid({
 
   if (sortGroups && sortGroups.length > 0) {
     return (
-      <div className={styles.grouped}>
+      <div ref={gridRef} className={styles.grouped}>
         {sortGroups.map((group, gi) => (
           <div key={gi} className={styles.section}>
             <div className={styles.marker}>{group.label}</div>
@@ -370,7 +393,7 @@ export default function ItemGrid({
   }
 
   return (
-    <div className={styles.grid} style={gridStyle}>
+    <div ref={gridRef} className={styles.grid} style={gridStyle}>
       {items.map(renderItem)}
     </div>
   );
