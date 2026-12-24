@@ -33,6 +33,11 @@
   cursor: pointer;
 }
 
+/* No main photo: the placeholder isn't opened in the photo viewer */
+.mainImageContainerEmpty {
+  cursor: default;
+}
+
 .mainImage {
   position: absolute;
   top: 0;
@@ -121,66 +126,6 @@
 
 .photoItem:hover .photo {
   transform: scale(1.05);
-}
-
-/* Photo Modal */
-.photoModalOverlay {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.85);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 10000;
-  padding: 2rem;
-}
-
-.photoModalContent {
-  position: relative;
-  background-color: white;
-  padding: 8px;
-  border-radius: 12px;
-  max-width: calc(100vw - 4rem);
-  max-height: calc(100vh - 4rem);
-}
-
-.photoModalImage {
-  display: block;
-  border-radius: 8px;
-  object-fit: contain;
-  max-width: 100%;
-  max-height: calc(100vh - 6rem);
-}
-
-.photoModalCloseButton {
-  position: absolute;
-  top: -12px;
-  right: -12px;
-  background-color: #fff;
-  color: #5f6368;
-  border: none;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-.photoModalCredit {
-  position: absolute;
-  bottom: 8px;
-  left: 8px;
-  right: 8px;
-  padding: 1.25rem 0.75rem 0.5rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
-  color: #fff;
-  font-size: 0.8rem;
-  text-align: right;
-  border-radius: 0 0 8px 8px;
-  pointer-events: none;
 }
 
 /* ============ SHARE MODAL ============ */
@@ -294,18 +239,5 @@
   .imageGrid {
     grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
     gap: 0.5rem;
-  }
-
-  .photoModalOverlay {
-    padding: 1rem;
-  }
-
-  .photoModalContent {
-    max-width: calc(100vw - 2rem);
-    max-height: calc(100vh - 2rem);
-  }
-
-  .photoModalImage {
-    max-height: calc(100vh - 4rem);
   }
 }

@@ -2,6 +2,14 @@
 import { useState } from 'react';
 import styles from './LazyImage.module.css';
 
+// Shared by every LazyImage for the rest of the session, so a tile that is
+// shown again (going back to a garden, say) appears at once from the browser
+// cache instead of replaying the skeleton and fade, and doesn't retry a URL
+// that already failed (failed responses aren't cached, so each retry is a
+// round trip before the fallback).
+const loadedUrls = new Set();
+const failedUrls = new Set();
+
 /**
  * An <img> that defers loading until it scrolls into view and shows a
  * shimmering skeleton in the meantime.
@@ -29,11 +37,12 @@ export default function LazyImage({
   onError,
   ...rest
 }) {
-  // `attempt.for` records which incoming src an entry belongs to, so a new src
-  // supersedes a stale fallback without needing an effect to reset it.
-  const [attempt, setAttempt] = useState({ for: null, url: null });
-  const isFallback = attempt.for === src;
-  const activeSrc = isFallback ? attempt.url : src;
+  // Which incoming src failed here (state, so the tile re-renders), or failed
+  // anywhere earlier this session. Keyed by src, so a new src supersedes a
+  // stale fallback without needing an effect to reset it.
+  const [failedSrc, setFailedSrc] = useState(null);
+  const isFallback = !!fallbackSrc && (failedSrc === src || failedUrls.has(src));
+  const activeSrc = isFallback ? fallbackSrc : src;
   // srcSet wins over src whenever it's present, so it has to go when we fall
   // back — otherwise the browser would just re-pick a failing candidate.
   const activeSrcSet = isFallback ? undefined : srcSet;
@@ -41,13 +50,24 @@ export default function LazyImage({
   // Tracking which url finished loading (rather than a boolean) means the
   // skeleton comes back for free when a tile is reused for a different image,
   // as happens when the grid re-renders after a sort or filter change.
-  const [loadedSrc, setLoadedSrc] = useState(null);
-  const isLoaded = loadedSrc === activeSrc;
-  const markLoaded = () => setLoadedSrc(activeSrc);
+  // `fade` is false when the image was already loaded before this tile
+  // showed it: then it's simply there, with no skeleton or fade.
+  const [loaded, setLoaded] = useState({ src: null, fade: false });
+  const loadedHere = loaded.src === activeSrc;
+  const loadedBefore = !loadedHere && loadedUrls.has(activeSrc);
+  const isLoaded = loadedHere || loadedBefore;
+  const fadeIn = loadedHere && loaded.fade;
+  const markLoaded = () => {
+    if (loaded.src === activeSrc) return;
+    const fade = !loadedUrls.has(activeSrc);
+    loadedUrls.add(activeSrc);
+    setLoaded({ src: activeSrc, fade });
+  };
 
   const handleError = (e) => {
-    if (fallbackSrc && activeSrc !== fallbackSrc) {
-      setAttempt({ for: src, url: fallbackSrc });
+    if (fallbackSrc && !isFallback && fallbackSrc !== src) {
+      failedUrls.add(src);
+      setFailedSrc(src);
       return;
     }
     markLoaded();
@@ -60,8 +80,10 @@ export default function LazyImage({
         src={activeSrc}
         srcSet={activeSrcSet}
         alt={alt}
-        className={`${className || ''} ${isLoaded ? styles.loaded : styles.loading}`.trim()}
-        loading={eager ? 'eager' : 'lazy'}
+        className={`${className || ''} ${!isLoaded ? styles.loading : fadeIn ? styles.loaded : ''}`.trim()}
+        // An image already loaded this session comes from the browser cache,
+        // so there's nothing to save by deferring it.
+        loading={eager || loadedBefore ? 'eager' : 'lazy'}
         decoding="async"
         // An image served from the browser cache can finish before React
         // attaches onLoad, which would strand the skeleton on screen.

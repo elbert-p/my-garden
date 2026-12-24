@@ -1,7 +1,6 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import { useRouter, useParams } from 'next/navigation';
-import { IoClose } from 'react-icons/io5';
 import { FiEdit, FiPlus, FiTrash2, FiDatabase, FiShare2, FiCopy, FiEye, FiCheck } from 'react-icons/fi';
 import imageCompression from 'browser-image-compression';
 import { setCopiedPlant } from '@/lib/clipboardStorage';
@@ -9,7 +8,6 @@ import { useGarden } from '@/context/GardenContext';
 import { SHARE_INTENT_KEY } from '@/context/AuthContext';
 import { getPlant, updatePlant, deletePlant } from '@/lib/dataService';
 import { uploadImage, deleteImage, tileUrl, tileSrcSet, IMAGE_COMPRESSION_OPTIONS } from '@/lib/imageStorage';
-import { getImageCredit } from '@/lib/autofillImages';
 import { findData, buildAutofillUpdates } from '@/lib/plantAutofill';
 import { entrySignature } from '@/lib/autofillDb';
 import { BLOOM_OPTIONS, SUN_OPTIONS, MOISTURE_OPTIONS, NATIVE_OPTIONS, PLANT_TYPE_OPTIONS } from '@/lib/plantConstants';
@@ -21,6 +19,7 @@ import InfoField from '@/components/InfoField';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
 import PlantBadges from '@/components/PlantBadges';
 import LazyImage from '@/components/LazyImage';
+import PhotoViewer from '@/components/PhotoViewer';
 import styles from './page.module.css';
 
 // Additional Photos tiles are square, minmax(100px, 1fr), dropping to 80px
@@ -37,7 +36,8 @@ export default function PlantPage() {
   const [plant, setPlant] = useState(null);
   const [editing, setEditing] = useState(false);
   const [temp, setTemp] = useState(null);
-  const [selectedImage, setSelectedImage] = useState(null);
+  // Index into `photos` of the photo open in the viewer, or null when closed.
+  const [viewerIndex, setViewerIndex] = useState(null);
   const [showAutofillModal, setShowAutofillModal] = useState(false);
   const [showNotFoundModal, setShowNotFoundModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -127,7 +127,7 @@ export default function PlantPage() {
   useEffect(() => {
     const esc = (e) => {
       if (e.key === 'Escape') {
-        setSelectedImage(null);
+        setViewerIndex(null);
         setShowAutofillModal(false);
         setShowNotFoundModal(false);
         setShowDeleteModal(false);
@@ -361,6 +361,11 @@ export default function PlantPage() {
     );
   }
 
+  // The viewer cycles the main photo first, then the additional photos in order.
+  const additionalImages = temp.images || [];
+  const photos = temp.mainImage ? [temp.mainImage, ...additionalImages] : additionalImages;
+  const firstAdditionalIndex = temp.mainImage ? 1 : 0;
+
   return (
     <>
       <div className={styles.container}>
@@ -396,7 +401,7 @@ export default function PlantPage() {
             onClick={() => {
               if (privacyMode) return;
               if (editing || !temp.mainImage) { mainRef.current?.click(); return; }
-              setSelectedImage(temp.mainImage);
+              setViewerIndex(0);
             }}
           >
             <img src={temp.mainImage || '/placeholder-plant.jpg'} alt="" className={styles.mainImage} onError={(e) => { e.target.src = '/placeholder-plant.jpg'; }} />
@@ -452,7 +457,7 @@ export default function PlantPage() {
               <div className={styles.imageGrid}>
                 {temp.images.map((img, i) => (
                   <div key={i} className={styles.photoItem}>
-                    <LazyImage src={tileUrl(img)} srcSet={tileSrcSet(img)} sizes={PHOTO_TILE_SIZES} fallbackSrc={img} alt="" className={styles.photo} onClick={() => setSelectedImage(img)} />
+                    <LazyImage src={tileUrl(img)} srcSet={tileSrcSet(img)} sizes={PHOTO_TILE_SIZES} fallbackSrc={img} alt="" className={styles.photo} onClick={() => setViewerIndex(firstAdditionalIndex + i)} />
                     <button onClick={e => { e.stopPropagation(); setImageToRemove({ kind: 'additional', url: img }); }} className={styles.removeButton}>
                       <FiTrash2 size={14} />
                     </button>
@@ -481,18 +486,8 @@ export default function PlantPage() {
       </div>
 
       {/* Photo Modal */}
-      {selectedImage && (
-        <div className={styles.photoModalOverlay} onClick={() => setSelectedImage(null)}>
-          <div className={styles.photoModalContent} onClick={e => e.stopPropagation()}>
-            <img src={selectedImage} alt="" className={styles.photoModalImage} />
-            {getImageCredit(selectedImage) && (
-              <div className={styles.photoModalCredit}>Photo: {getImageCredit(selectedImage)}</div>
-            )}
-            <button className={styles.photoModalCloseButton} onClick={() => setSelectedImage(null)}>
-              <IoClose size={24} />
-            </button>
-          </div>
-        </div>
+      {viewerIndex !== null && (
+        <PhotoViewer images={photos} index={viewerIndex} onIndexChange={setViewerIndex} onClose={() => setViewerIndex(null)} />
       )}
 
       {/* Remove Image Confirmation */}

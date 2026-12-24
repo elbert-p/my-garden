@@ -1,0 +1,167 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  padding: 2rem;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.content {
+  position: relative;
+  background-color: white;
+  padding: 8px;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: calc(100vw - 4rem);
+  max-height: calc(100vh - 4rem);
+}
+
+.image {
+  display: block;
+  border-radius: 8px;
+  object-fit: contain;
+  max-width: 100%;
+  max-height: calc(100vh - 6rem);
+}
+
+.closeButton {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  background-color: #fff;
+  color: #5f6368;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.closeButton:hover {
+  color: #202124;
+}
+
+/* With more than one photo, wider side gutters keep room for the arrows beside
+   a full-width photo, and sideways drags are left to the swipe handler
+   (vertical panning and pinch-zoom aren't). */
+.overlayWithNav {
+  padding-left: 5rem;
+  padding-right: 5rem;
+  touch-action: pan-y pinch-zoom;
+}
+
+.overlayWithNav .content {
+  max-width: calc(100vw - 10rem);
+}
+
+/* Previous/next arrows, just outside the photo's left and right edges */
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #3c4043;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.navButton:hover {
+  background-color: #fff;
+  color: #202124;
+}
+
+.prevButton {
+  right: calc(100% + 16px);
+}
+
+.nextButton {
+  left: calc(100% + 16px);
+}
+
+.credit {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  padding: 1.25rem 0.75rem 0.5rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: right;
+  border-radius: 0 0 8px 8px;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    padding: 1rem;
+  }
+
+  .content {
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100vh - 2rem);
+  }
+
+  .image {
+    max-height: calc(100vh - 4rem);
+  }
+
+  /* On phones the arrows sit in a row under the photo, so the photo keeps the
+     full width; 52px at the bottom (12px gap + 40px arrow) makes room for them. */
+  .overlayWithNav {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-bottom: calc(1rem + 52px);
+  }
+
+  .overlayWithNav .content {
+    max-width: calc(100vw - 2rem);
+    max-height: calc(100vh - 2rem - 52px);
+  }
+
+  .overlayWithNav .image {
+    max-height: calc(100vh - 4rem - 52px);
+  }
+
+  .navButton {
+    top: calc(100% + 12px);
+    transform: none;
+    width: 40px;
+    height: 40px;
+  }
+
+  .navButton svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .prevButton {
+    right: calc(50% + 8px);
+  }
+
+  .nextButton {
+    left: calc(50% + 8px);
+  }
+}

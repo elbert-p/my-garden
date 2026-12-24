@@ -1,11 +1,9 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { IoClose } from 'react-icons/io5';
 import { FiCopy, FiShare2 } from 'react-icons/fi';
 import { useSharedGarden } from '@/context/SharedGardenContext';
 import { getSharedPlant } from '@/lib/dataService';
-import { getImageCredit } from '@/lib/autofillImages';
 import { tileUrl, tileSrcSet } from '@/lib/imageStorage';
 import { setCopiedPlant } from '@/lib/clipboardStorage';
 import PageHeader from '@/components/PageHeader';
@@ -15,6 +13,7 @@ import Button from '@/components/Button';
 import RichText from '@/components/RichText';
 import PlantBadges from '@/components/PlantBadges';
 import LazyImage from '@/components/LazyImage';
+import PhotoViewer from '@/components/PhotoViewer';
 import styles from './page.module.css';
 
 // Additional Photos tiles are square, minmax(100px, 1fr), dropping to 80px
@@ -28,7 +27,8 @@ export default function SharedPlantPage() {
   const hadContextOnMount = useRef(plantsLoaded);
   
   const [plant, setPlant] = useState(null);
-  const [selImg, setSelImg] = useState(null);
+  // Index into `photos` of the photo open in the viewer, or null when closed.
+  const [viewerIndex, setViewerIndex] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showShareModal, setShowShareModal] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -59,7 +59,7 @@ export default function SharedPlantPage() {
   }, [plantId, plantsLoaded, plants]);
 
   useEffect(() => {
-    const esc = (e) => { if (e.key === 'Escape') { setSelImg(null); setShowShareModal(false); } };
+    const esc = (e) => { if (e.key === 'Escape') { setViewerIndex(null); setShowShareModal(false); } };
     document.addEventListener('keydown', esc);
     return () => document.removeEventListener('keydown', esc);
   }, []);
@@ -118,6 +118,9 @@ export default function SharedPlantPage() {
   const hiddenImages = plant?.plantPrivacy?.hiddenImages || [];
   const isFieldVisible = (key) => !hiddenFields.includes(key);
   const visibleImages = (plant?.images || []).filter(img => !hiddenImages.includes(img));
+  // The viewer cycles the main photo first, then the visible additional photos in order.
+  const photos = plant?.mainImage ? [plant.mainImage, ...visibleImages] : visibleImages;
+  const firstAdditionalIndex = plant?.mainImage ? 1 : 0;
 
   const Field = ({ label, value, fieldKey }) => {
     if (fieldKey && !isFieldVisible(fieldKey)) return null;
@@ -156,7 +159,10 @@ export default function SharedPlantPage() {
         />
 
         <div className={styles.details}>
-          <div className={styles.mainImageContainer} onClick={() => setSelImg(plant.mainImage || '/placeholder-plant.jpg')}>
+          <div
+            className={`${styles.mainImageContainer} ${plant.mainImage ? '' : styles.mainImageContainerEmpty}`}
+            onClick={() => { if (plant.mainImage) setViewerIndex(0); }}
+          >
             <img src={plant.mainImage || '/placeholder-plant.jpg'} alt="" className={styles.mainImage} onError={(e) => { e.target.src = '/placeholder-plant.jpg'; }} />
             {!isWildlife && !garden?.customization?.hideBadges && <PlantBadges commonName={plant.commonName} scientificName={plant.scientificName} size="large" />}
           </div>
@@ -197,7 +203,7 @@ export default function SharedPlantPage() {
               <h2 className={styles.sectionTitle}>Additional Photos</h2>
               <div className={styles.imageGrid}>
                 {visibleImages.map((img, i) => (
-                  <div key={i} className={styles.photoItem} onClick={() => setSelImg(img)}>
+                  <div key={i} className={styles.photoItem} onClick={() => setViewerIndex(firstAdditionalIndex + i)}>
                     <LazyImage src={tileUrl(img)} srcSet={tileSrcSet(img)} sizes={PHOTO_TILE_SIZES} fallbackSrc={img} alt="" className={styles.photo} />
                   </div>
                 ))}
@@ -207,18 +213,8 @@ export default function SharedPlantPage() {
         </div>
       </div>
 
-      {selImg && (
-        <div className={styles.photoModalOverlay} onClick={() => setSelImg(null)}>
-          <div className={styles.photoModalContent} onClick={e => e.stopPropagation()}>
-            <img src={selImg} alt="" className={styles.photoModalImage} />
-            {getImageCredit(selImg) && (
-              <div className={styles.photoModalCredit}>Photo: {getImageCredit(selImg)}</div>
-            )}
-            <button className={styles.photoModalCloseButton} onClick={() => setSelImg(null)}>
-              <IoClose size={24} />
-            </button>
-          </div>
-        </div>
+      {viewerIndex !== null && (
+        <PhotoViewer images={photos} index={viewerIndex} onIndexChange={setViewerIndex} onClose={() => setViewerIndex(null)} />
       )}
 
       <Modal isOpen={showShareModal} onClose={() => setShowShareModal(false)} title={`Share ${itemLabel}`} size="small">
