@@ -279,7 +279,7 @@
   },
   "Actaea racemosa": {
     "Common name": "Black Cohosh",
-    "Height": "3-7 ft",
+    "Height": "3-6 ft",
     "plantType": [
       "Herbaceous perennial"
     ],
@@ -309,11 +309,9 @@
       "Medium"
     ],
     "Bloom time": [
-      "May",
       "Jun",
       "Jul",
-      "Aug",
-      "Sep"
+      "Aug"
     ],
     "Latin name": "Actaea racemosa"
   },
@@ -1012,6 +1010,12 @@
       "Southwestern",
       "Western US"
     ],
+    "Autofill image paths": [
+      "anaphalis_margaritacea.jpeg"
+    ],
+    "Autofill image credits": [
+      "K. Elbert"
+    ],
     "Key Host Plant": [
       "K"
     ],
@@ -1260,7 +1264,7 @@
   },
   "Antennaria plantaginifolia": {
     "Common name": "Pussytoes",
-    "Height": "0.25 ft",
+    "Height": "0.25-1 ft",
     "plantType": [
       "Herbaceous perennial"
     ],
@@ -1288,7 +1292,6 @@
       "Dry"
     ],
     "Bloom time": [
-      "Apr",
       "May",
       "Jun"
     ],
@@ -1847,7 +1850,7 @@
     "Alternate common names": [
       "Swamp Milkweed"
     ],
-    "Height": "2-4 ft",
+    "Height": "3-4 ft",
     "plantType": [
       "Herbaceous perennial"
     ],
@@ -1959,7 +1962,7 @@
   },
   "Asclepias syriaca": {
     "Common name": "Common Milkweed",
-    "Height": "2-4 ft",
+    "Height": "3-5 ft",
     "plantType": [
       "Herbaceous perennial"
     ],
@@ -2081,7 +2084,7 @@
   },
   "Astragalus canadensis": {
     "Common name": "Canadian Milkvetch",
-    "Height": "1-4 ft",
+    "Height": "2-4 ft",
     "plantType": [
       "Herbaceous perennial"
     ],
@@ -2941,6 +2944,9 @@
       "Northeastern US",
       "Midwestern US",
       "Southeastern US"
+    ],
+    "Autofill image paths": [
+      "cirsium_discolor.jpeg"
     ],
     "Key Host Plant": [
       "Specialist Bees"
@@ -4397,12 +4403,12 @@
     "Pollen Source": "Braccate Miner, Hairy-banded Miner, Cloudy Miner, American Cellophane Bee, Eastern Spine-shouldered Cellophane Bee, Beach Dune Cellophane Bee, Drury?s Longhorn, Eight-spotted Fairy Bee",
     "Hosted Butterflies and Moths": "Reddish Aethes; White-Dotted Groundling; Gray Hooded Owlet; Epiblema desertana; Scudder's Epiblema; Solidaga Eucosma; Derelict Eucosma",
     "Sunlight": [
-      "Sun"
+      "Sun",
+      "Part Sun"
     ],
     "Moisture": [
       "Wet",
-      "Medium",
-      "Dry"
+      "Medium"
     ],
     "Bloom time": [
       "Jul",
@@ -6554,7 +6560,7 @@
     ],
     "Latin name": "Liatris microcephala"
   },
-  "Liatris novae-anglia": {
+  "Liatris novae-angliae": {
     "Common name": "Northern Blazing Star",
     "Alternate common names": [
       "Liatris scariosa var. nieuwlandii"
@@ -6570,6 +6576,12 @@
       "(59) Northeastern Coastal Zone",
       "(84) Atlantic Coastal Pine Barrens",
       "Northeastern US"
+    ],
+    "Autofill image paths": [
+      "liatris_novae-angliae.jpeg"
+    ],
+    "Autofill image credits": [
+      "K. Elbert"
     ],
     "Key Host Plant": [
       "K"
@@ -6589,7 +6601,7 @@
       "Aug",
       "Sep"
     ],
-    "Latin name": "Liatris novae-anglia"
+    "Latin name": "Liatris novae-angliae"
   },
   "Liatris pycnostachya": {
     "Common name": "Prairie Blazing Star",
@@ -6863,7 +6875,7 @@
   },
   "Lobelia siphilitica": {
     "Common name": "Great Blue Lobelia",
-    "Height": "3 ft",
+    "Height": "2-3 ft",
     "plantType": [
       "Herbaceous perennial"
     ],
@@ -8211,8 +8223,8 @@
       "Dry"
     ],
     "Bloom time": [
-      "May",
-      "Jun"
+      "Jun",
+      "Jul"
     ],
     "Latin name": "Penstemon digitalis"
   },
@@ -9437,7 +9449,7 @@
   },
   "Rudbeckia laciniata": {
     "Common name": "Cutleaf Coneflower",
-    "Height": "3-4 ft",
+    "Height": "3-6 ft",
     "plantType": [
       "Herbaceous perennial"
     ],
@@ -9463,7 +9475,8 @@
     "Hosted Butterflies and Moths": "Saddleback Caterpillar Moth; Gray Archips; Blackberry Looper Moth; Silvery Checkerspot; Gray-Blotched Epiblema; Common Eupithacia; Dowdy Pinion; Dusky Leafroller; European Corn Borer Moth; Burdock Border; Stalk Borer; Coneflower Borer; Meadow Rue Borer; Paralobesia rhoifructana; Wavy-Lined Emerald; Painted Lady",
     "Sunlight": [
       "Sun",
-      "Part Sun"
+      "Part Sun",
+      "Part Shade"
     ],
     "Moisture": [
       "Wet",
@@ -10589,6 +10602,12 @@
       "Midwestern US",
       "Southeastern US",
       "Southwestern US"
+    ],
+    "Autofill image paths": [
+      "Solidago_nemoralis.jpeg"
+    ],
+    "Autofill image credits": [
+      "K. Elbert"
     ],
     "Key Host Plant": [
       "Lepidoptera",
@@ -12362,7 +12381,7 @@
   },
   "Verbena hastata": {
     "Common name": "Blue Vervain",
-    "Height": "2-4 ft",
+    "Height": "2-5 ft",
     "plantType": [
       "Herbaceous perennial"
     ],
@@ -14251,8 +14270,8 @@
       "Part Shade"
     ],
     "Moisture": [
-      "Wet",
-      "Medium"
+      "Medium",
+      "Dry"
     ],
     "Bloom time": [
       "Sep",
