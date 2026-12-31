@@ -7878,6 +7878,33 @@
     ],
     "Latin name": "Oenothera fruticosa"
   },
+  "Oenothera lindheimeri": {
+    "Common name": "White Gaura",
+    "Height": "2-5 ft",
+    "plantType": [
+      "Herbaceous perennial"
+    ],
+    "Native Range": [
+      "Southeastern US"
+    ],
+    "Hosted Butterflies and Moths": "Fireweed Clearwing; Nessus Sphinx; Arge Tiger Moth; Aristotelia isopelta; Primrose Cochylid; Grape Leaffolder Moth; Dichomeris agonia; Pearly Wood-Nymph; Common Eupithacia; Bedstraw Hawkmoth; White-Lined Sphinx; Mompha argentimaculella; Mompha brevivittella; Red-Streaked Mompha; Mompha locupletella; Mompha stellella; Neocaloreas leucobasis; Large Yellow Underwing; Stalk Borer; Primrose Flower Moth; Double-Banded Carpet; Sparganothis boweri; Sparganothis Fruitworm Moth",
+    "Sunlight": [
+      "Sun",
+      "Part Sun",
+      "Part Shade"
+    ],
+    "Moisture": [
+      "Medium"
+    ],
+    "Bloom time": [
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "Latin name": "Oenothera lindheimeri"
+  },
   "Oenothera pilosella": {
     "Common name": "Prairie Sundrops",
     "Height": "2 ft",
@@ -7893,6 +7920,7 @@
       "Specialist Bees"
     ],
     "Pollen Source": "Eastern Evening Primrose Sweat Bee",
+    "Hosted Butterflies and Moths": "Fireweed Clearwing; Nessus Sphinx; Arge Tiger Moth; Aristotelia isopelta; Primrose Cochylid; Grape Leaffolder Moth; Dichomeris agonia; Pearly Wood-Nymph; Common Eupithacia; Bedstraw Hawkmoth; White-Lined Sphinx; Mompha argentimaculella; Mompha brevivittella; Red-Streaked Mompha; Mompha locupletella; Mompha stellella; Neocaloreas leucobasis; Large Yellow Underwing; Stalk Borer; Primrose Flower Moth; Double-Banded Carpet; Sparganothis boweri; Sparganothis Fruitworm Moth",
     "Sunlight": [
       "Sun",
       "Part Sun"
