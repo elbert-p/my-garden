@@ -4929,7 +4929,6 @@
     "Key Host Plant": [
       "K"
     ],
-    "Native Plant recommended for bumblebees in MA": 1,
     "Pollen Source": "Cranesbill Miner",
     "Hosted Butterflies and Moths": "Mouse-Colored Pyrophila; Common Gray; Glassy Borer; Omnivorous Leafroller Moth; Red-Banded Leafroller Moth; Reticulated Fruitworm Moth; Tobacco Budworm Moth; Oblique-Banded Leafroller Moth; Soybean Looper Moth; The Cobbler; Browntail Moth; Corn Earworm Moth; Fall Webworm; Bridled Arches; Bilobed Looper Moth; White-Marked Tussock Moth; Variegated Cutworm; Large Maple Spanworm Moth; American Bordered Sallow; Purple-Lined Sallow; Double-Banded Carpet; Virginian Tiger Moth; Fall Armyworm Moth; Yellow-Striped Armyworm Moth; Ni Moth; Celery Leaftier; Red Carpet",
     "Sunlight": [
@@ -6052,7 +6051,6 @@
     "plantType": [
       "Herbaceous perennial"
     ],
-    "Native Plant recommended for bumblebees in MA": 1,
     "Pollen Source": "Geranium Miner",
     "Hosted Butterflies and Moths": "Bicolored Woodgrain",
     "Gegear butterflies and other bees": 1,
@@ -7886,6 +7884,12 @@
     ],
     "Native Range": [
       "Southeastern US"
+    ],
+    "Autofill image paths": [
+      "Oenothera_lindheimeri1.jpeg"
+    ],
+    "Autofill image credits": [
+      "K. Elbert"
     ],
     "Hosted Butterflies and Moths": "Fireweed Clearwing; Nessus Sphinx; Arge Tiger Moth; Aristotelia isopelta; Primrose Cochylid; Grape Leaffolder Moth; Dichomeris agonia; Pearly Wood-Nymph; Common Eupithacia; Bedstraw Hawkmoth; White-Lined Sphinx; Mompha argentimaculella; Mompha brevivittella; Red-Streaked Mompha; Mompha locupletella; Mompha stellella; Neocaloreas leucobasis; Large Yellow Underwing; Stalk Borer; Primrose Flower Moth; Double-Banded Carpet; Sparganothis boweri; Sparganothis Fruitworm Moth",
     "Sunlight": [
@@ -10352,7 +10356,6 @@
       "Lepidoptera",
       "Specialist Bees"
     ],
-    "Native Plant recommended for bumblebees in MA": 1,
     "Pollen Source": "American Bumble Bee, Yellow-banded Bumblebee, Half-black Bumblebee, Golden Northern Bumblebee, Alice's Miner, Northern Aster Miner, Braccate Miner, Canada miner, Hairy-banded Miner, Cloudy Miner, Shiny-tailed Goldenrod Miner, Andrena (Cnemidandrena) robervalensis, Dull-tailed Goldenrod Miner, American Cellophane Bee, Eastern Aster Cellophane Bee, Eastern Spine-shouldered Cellophane Bee, Goldenrod Cellophane Bee, Beach Dune Cellophane Bee, Northeastern Pebble Bee, Orange-legged Furrow Bee, Band-footed Sweat Bee, Wide-mouthed Sweat Bee, Bristle Sweat Bee, White-haired Golden Sweat Bee, Densely Punctured Sweat Bee, Hairy Metallic-Sweat Bee, Truncate Sweat Bee, Short Leafcutter Bee, Frigid Leafcutter Bee, Frugal Leafcutter Bee, Unarmed Leafcutter Bee, Hostile Leafcutter, Broad-handed Leafcutter Bee, Silver-tailed Petalcutter, Golden-tailed Leafcutter Bee, Agile Sunflower Longhorn, Tooth-vented Longhorn, Drury?s Longhorn, Dark-veined Longhorn, Eight-spotted Fairy Bee, Aestival Bare-Miner, Eastern Bare-Miner",
     "Hosted Butterflies and Moths": "Black Army Worm; Reddish Aethes; Six-Toothed Aethes; Pale-Banded Dart; Goldenrod Leaffolder; Swordsman Dart; Old Man Dart; Fall Cankerworm Moth; White-Lined Leafroller Moth; White-Spotted Sable Moth; Anania mysippusalis; Common Gray; Strawberry Leafroller; Wide-Striped Leaf Roller; Exotic Leafroller Moth; Omnivorous Leafroller Moth; Red-Banded Leafroller Moth; Narrow Bucculatrix; Bucculatrix solidaginiella; Fine-Lined Sallow; Blackberry Looper Moth; Harris' Checkerspot; Silvery Checkerspot; Oblique-Banded Leafroller Moth; Soybean Looper Moth; Chain-Dotted Geometer; Yellow-Collared Scape Moth; Clemens' Clepsis; White Triangle Tortrix; Coleophora astericola; Coleophora puberuloides; The Cobbler; White-Dotted Groundling; Goldenrod Leafminer; Sharp-Stigma Looper Moth; The Asteroid; Brown Hooded Owlet; Gray Hooded Owlet; Overlooked Paint; Rusted Paint; Speyer's Cucullia; Lobed Plume Moth; Dark-Spotted Looper Moth; Dichomeris agonia; Buffy Dichomeris Moth; Bilobed Dichomeris Moth; Copa Dichomeris Moth; Cream-Edged Dichomeris; Indented Dichomeris; Orange-Dotted Dichomeris; Two-Spotted Dichomeris; Dichomeris levisella; Little Devil; Shining Dichomeris Moth; Dichomeris purpureofusca; Verbena Bud Moth; Epiblema desertana; Epiblema obfuscana; Bidens Borer Moth; Epiblema resumptana; Scudder's Epiblema; Sumac Leaftier; Beautiful Phaneta; Buff-Tipped Phaneta; Olivaceous Phaneta; Eucosma radiatana; Reddish Eucosma; Shaded Phaneta; The Baltimore; Wormwood Pug; Flower-Feeding Pug; Common Eupithacia; Gray Pug; Lost Sallow; Confused Eusarca; Spirea Leaftier; Dingy Cutworm; Gnorimoschema banksiella; Gnorimoschema gallaeasterella; Gnorimoschema gallaesolidaginis; Gnorimoschema salinaris; Hahncappsia marculenta; Corn Earworm Moth; Hellinsia glenni; Plain Plume Moth; Goldenrod Borer Plume Moth; Hellinsia lacteodactylus; Helvibotys helvialis; Serpentine Webworm; Bold-Feathered Grass Moth; Zigzag Herpetogramma; Small Purplish Gray; Bent-Line Gray; The Thinker; Green Leuconycta; Beet Webworm; Hitched Arches; Black Arches; Bronzed Cutworm; Cynical Quaker; Rustic Quaker; Smartweed Borer; Dark-Spotted Palthis; Seaside Golden Rod Borer; Solidaga Eucosma; Derelict Eucosma; Triangle-Backed Eucosma; Robinson's Pelochrista; Similar Eucosma; Pelochrista vagana; Variegated Cutworm; Ruby Tiger Moth; Tufted Apple-Bud Moth; Common Tan Wave; Pink-Barred Lithacodia; Goldenrod Flower Moth; Distinct Sparganothis; Sparganothis Fruitworm Moth; One-Lined Sparganothis; Yellow-Striped Armyworm Moth; Wavy-Lined Emerald; Signate Quaker; Striped Garden Caterpillar Moth; Celery Leaftier; Ornate Moth; False Crocus Geometer; Xenotemna pallorana; Spotted Cut-Worm; Greater Black-Letter Dart; Smith's Dart; Lunate Zale",
     "Gegear butterflies and other bees": 1,
@@ -10390,7 +10393,6 @@
       "Lepidoptera",
       "Specialist Bees"
     ],
-    "Native Plant recommended for bumblebees in MA": 1,
     "Pollen Source": "American Bumble Bee, Yellow-banded Bumblebee, Half-black Bumblebee, Golden Northern Bumblebee, Alice's Miner, Northern Aster Miner, Braccate Miner, Canada miner, Hairy-banded Miner, Cloudy Miner, Shiny-tailed Goldenrod Miner, Andrena (Cnemidandrena) robervalensis, Dull-tailed Goldenrod Miner, American Cellophane Bee, Eastern Aster Cellophane Bee, Eastern Spine-shouldered Cellophane Bee, Goldenrod Cellophane Bee, Beach Dune Cellophane Bee, Northeastern Pebble Bee, Orange-legged Furrow Bee, Band-footed Sweat Bee, Wide-mouthed Sweat Bee, Bristle Sweat Bee, White-haired Golden Sweat Bee, Densely Punctured Sweat Bee, Hairy Metallic-Sweat Bee, Truncate Sweat Bee, Short Leafcutter Bee, Frigid Leafcutter Bee, Frugal Leafcutter Bee, Unarmed Leafcutter Bee, Hostile Leafcutter, Broad-handed Leafcutter Bee, Silver-tailed Petalcutter, Golden-tailed Leafcutter Bee, Agile Sunflower Longhorn, Tooth-vented Longhorn, Drury?s Longhorn, Dark-veined Longhorn, Eight-spotted Fairy Bee, Aestival Bare-Miner, Eastern Bare-Miner",
     "Hosted Butterflies and Moths": "Black Army Worm; Reddish Aethes; Six-Toothed Aethes; Pale-Banded Dart; Goldenrod Leaffolder; Swordsman Dart; Old Man Dart; Fall Cankerworm Moth; White-Lined Leafroller Moth; White-Spotted Sable Moth; Anania mysippusalis; Common Gray; Strawberry Leafroller; Wide-Striped Leaf Roller; Exotic Leafroller Moth; Omnivorous Leafroller Moth; Red-Banded Leafroller Moth; Narrow Bucculatrix; Bucculatrix solidaginiella; Fine-Lined Sallow; Blackberry Looper Moth; Harris' Checkerspot; Silvery Checkerspot; Oblique-Banded Leafroller Moth; Soybean Looper Moth; Chain-Dotted Geometer; Yellow-Collared Scape Moth; Clemens' Clepsis; White Triangle Tortrix; Coleophora astericola; Coleophora puberuloides; The Cobbler; White-Dotted Groundling; Goldenrod Leafminer; Sharp-Stigma Looper Moth; The Asteroid; Brown Hooded Owlet; Gray Hooded Owlet; Overlooked Paint; Rusted Paint; Speyer's Cucullia; Lobed Plume Moth; Dark-Spotted Looper Moth; Dichomeris agonia; Buffy Dichomeris Moth; Bilobed Dichomeris Moth; Copa Dichomeris Moth; Cream-Edged Dichomeris; Indented Dichomeris; Orange-Dotted Dichomeris; Two-Spotted Dichomeris; Dichomeris levisella; Little Devil; Shining Dichomeris Moth; Dichomeris purpureofusca; Verbena Bud Moth; Epiblema desertana; Epiblema obfuscana; Bidens Borer Moth; Epiblema resumptana; Scudder's Epiblema; Sumac Leaftier; Beautiful Phaneta; Buff-Tipped Phaneta; Olivaceous Phaneta; Eucosma radiatana; Reddish Eucosma; Shaded Phaneta; The Baltimore; Wormwood Pug; Flower-Feeding Pug; Common Eupithacia; Gray Pug; Lost Sallow; Confused Eusarca; Spirea Leaftier; Dingy Cutworm; Gnorimoschema banksiella; Gnorimoschema gallaeasterella; Gnorimoschema gallaesolidaginis; Gnorimoschema salinaris; Hahncappsia marculenta; Corn Earworm Moth; Hellinsia glenni; Plain Plume Moth; Goldenrod Borer Plume Moth; Hellinsia lacteodactylus; Helvibotys helvialis; Serpentine Webworm; Bold-Feathered Grass Moth; Zigzag Herpetogramma; Small Purplish Gray; Bent-Line Gray; The Thinker; Green Leuconycta; Beet Webworm; Hitched Arches; Black Arches; Bronzed Cutworm; Cynical Quaker; Rustic Quaker; Smartweed Borer; Dark-Spotted Palthis; Seaside Golden Rod Borer; Solidaga Eucosma; Derelict Eucosma; Triangle-Backed Eucosma; Robinson's Pelochrista; Similar Eucosma; Pelochrista vagana; Variegated Cutworm; Ruby Tiger Moth; Tufted Apple-Bud Moth; Common Tan Wave; Pink-Barred Lithacodia; Goldenrod Flower Moth; Distinct Sparganothis; Sparganothis Fruitworm Moth; One-Lined Sparganothis; Yellow-Striped Armyworm Moth; Wavy-Lined Emerald; Signate Quaker; Striped Garden Caterpillar Moth; Celery Leaftier; Ornate Moth; False Crocus Geometer; Xenotemna pallorana; Spotted Cut-Worm; Greater Black-Letter Dart; Smith's Dart; Lunate Zale",
     "Gegear butterflies and other bees": 1,
@@ -10597,7 +10599,6 @@
       "Lepidoptera",
       "Specialist Bees"
     ],
-    "Native Plant recommended for bumblebees in MA": 1,
     "Pollen Source": "American Bumble Bee, Yellow-banded Bumblebee, Half-black Bumblebee, Golden Northern Bumblebee, Alice's Miner, Northern Aster Miner, Braccate Miner, Canada miner, Hairy-banded Miner, Cloudy Miner, Shiny-tailed Goldenrod Miner, Andrena (Cnemidandrena) robervalensis, Dull-tailed Goldenrod Miner, American Cellophane Bee, Eastern Aster Cellophane Bee, Eastern Spine-shouldered Cellophane Bee, Goldenrod Cellophane Bee, Beach Dune Cellophane Bee, Northeastern Pebble Bee, Orange-legged Furrow Bee, Band-footed Sweat Bee, Wide-mouthed Sweat Bee, Bristle Sweat Bee, White-haired Golden Sweat Bee, Densely Punctured Sweat Bee, Hairy Metallic-Sweat Bee, Truncate Sweat Bee, Short Leafcutter Bee, Frigid Leafcutter Bee, Frugal Leafcutter Bee, Unarmed Leafcutter Bee, Hostile Leafcutter, Broad-handed Leafcutter Bee, Silver-tailed Petalcutter, Golden-tailed Leafcutter Bee, Agile Sunflower Longhorn, Tooth-vented Longhorn, Drury?s Longhorn, Dark-veined Longhorn, Eight-spotted Fairy Bee, Aestival Bare-Miner, Eastern Bare-Miner",
     "Hosted Butterflies and Moths": "Black Army Worm; Reddish Aethes; Six-Toothed Aethes; Pale-Banded Dart; Goldenrod Leaffolder; Swordsman Dart; Old Man Dart; Fall Cankerworm Moth; White-Lined Leafroller Moth; White-Spotted Sable Moth; Anania mysippusalis; Common Gray; Strawberry Leafroller; Wide-Striped Leaf Roller; Exotic Leafroller Moth; Omnivorous Leafroller Moth; Red-Banded Leafroller Moth; Narrow Bucculatrix; Bucculatrix solidaginiella; Fine-Lined Sallow; Blackberry Looper Moth; Harris' Checkerspot; Silvery Checkerspot; Oblique-Banded Leafroller Moth; Soybean Looper Moth; Chain-Dotted Geometer; Yellow-Collared Scape Moth; Clemens' Clepsis; White Triangle Tortrix; Coleophora astericola; Coleophora puberuloides; The Cobbler; White-Dotted Groundling; Goldenrod Leafminer; Sharp-Stigma Looper Moth; The Asteroid; Brown Hooded Owlet; Gray Hooded Owlet; Overlooked Paint; Rusted Paint; Speyer's Cucullia; Lobed Plume Moth; Dark-Spotted Looper Moth; Dichomeris agonia; Buffy Dichomeris Moth; Bilobed Dichomeris Moth; Copa Dichomeris Moth; Cream-Edged Dichomeris; Indented Dichomeris; Orange-Dotted Dichomeris; Two-Spotted Dichomeris; Dichomeris levisella; Little Devil; Shining Dichomeris Moth; Dichomeris purpureofusca; Verbena Bud Moth; Epiblema desertana; Epiblema obfuscana; Bidens Borer Moth; Epiblema resumptana; Scudder's Epiblema; Sumac Leaftier; Beautiful Phaneta; Buff-Tipped Phaneta; Olivaceous Phaneta; Eucosma radiatana; Reddish Eucosma; Shaded Phaneta; The Baltimore; Wormwood Pug; Flower-Feeding Pug; Common Eupithacia; Gray Pug; Lost Sallow; Confused Eusarca; Spirea Leaftier; Dingy Cutworm; Gnorimoschema banksiella; Gnorimoschema gallaeasterella; Gnorimoschema gallaesolidaginis; Gnorimoschema salinaris; Hahncappsia marculenta; Corn Earworm Moth; Hellinsia glenni; Plain Plume Moth; Goldenrod Borer Plume Moth; Hellinsia lacteodactylus; Helvibotys helvialis; Serpentine Webworm; Bold-Feathered Grass Moth; Zigzag Herpetogramma; Small Purplish Gray; Bent-Line Gray; The Thinker; Green Leuconycta; Beet Webworm; Hitched Arches; Black Arches; Bronzed Cutworm; Cynical Quaker; Rustic Quaker; Smartweed Borer; Dark-Spotted Palthis; Seaside Golden Rod Borer; Solidaga Eucosma; Derelict Eucosma; Triangle-Backed Eucosma; Robinson's Pelochrista; Similar Eucosma; Pelochrista vagana; Variegated Cutworm; Ruby Tiger Moth; Tufted Apple-Bud Moth; Common Tan Wave; Pink-Barred Lithacodia; Goldenrod Flower Moth; Distinct Sparganothis; Sparganothis Fruitworm Moth; One-Lined Sparganothis; Yellow-Striped Armyworm Moth; Wavy-Lined Emerald; Signate Quaker; Striped Garden Caterpillar Moth; Celery Leaftier; Ornate Moth; False Crocus Geometer; Xenotemna pallorana; Spotted Cut-Worm; Greater Black-Letter Dart; Smith's Dart; Lunate Zale",
     "Gegear butterflies and other bees": 1,
@@ -10635,7 +10636,6 @@
       "Lepidoptera",
       "Specialist Bees"
     ],
-    "Native Plant recommended for bumblebees in MA": 1,
     "Pollen Source": "American Bumble Bee, Yellow-banded Bumblebee, Half-black Bumblebee, Golden Northern Bumblebee, Alice's Miner, Northern Aster Miner, Braccate Miner, Canada miner, Hairy-banded Miner, Cloudy Miner, Shiny-tailed Goldenrod Miner, Andrena (Cnemidandrena) robervalensis, Dull-tailed Goldenrod Miner, American Cellophane Bee, Eastern Aster Cellophane Bee, Eastern Spine-shouldered Cellophane Bee, Goldenrod Cellophane Bee, Beach Dune Cellophane Bee, Northeastern Pebble Bee, Orange-legged Furrow Bee, Band-footed Sweat Bee, Wide-mouthed Sweat Bee, Bristle Sweat Bee, White-haired Golden Sweat Bee, Densely Punctured Sweat Bee, Hairy Metallic-Sweat Bee, Truncate Sweat Bee, Short Leafcutter Bee, Frigid Leafcutter Bee, Frugal Leafcutter Bee, Unarmed Leafcutter Bee, Hostile Leafcutter, Broad-handed Leafcutter Bee, Silver-tailed Petalcutter, Golden-tailed Leafcutter Bee, Agile Sunflower Longhorn, Tooth-vented Longhorn, Drury?s Longhorn, Dark-veined Longhorn, Eight-spotted Fairy Bee, Aestival Bare-Miner, Eastern Bare-Miner",
     "Hosted Butterflies and Moths": "Black Army Worm; Reddish Aethes; Six-Toothed Aethes; Pale-Banded Dart; Goldenrod Leaffolder; Swordsman Dart; Old Man Dart; Fall Cankerworm Moth; White-Lined Leafroller Moth; White-Spotted Sable Moth; Anania mysippusalis; Common Gray; Strawberry Leafroller; Wide-Striped Leaf Roller; Exotic Leafroller Moth; Omnivorous Leafroller Moth; Red-Banded Leafroller Moth; Narrow Bucculatrix; Bucculatrix solidaginiella; Fine-Lined Sallow; Blackberry Looper Moth; Harris' Checkerspot; Silvery Checkerspot; Oblique-Banded Leafroller Moth; Soybean Looper Moth; Chain-Dotted Geometer; Yellow-Collared Scape Moth; Clemens' Clepsis; White Triangle Tortrix; Coleophora astericola; Coleophora puberuloides; The Cobbler; White-Dotted Groundling; Goldenrod Leafminer; Sharp-Stigma Looper Moth; The Asteroid; Brown Hooded Owlet; Gray Hooded Owlet; Overlooked Paint; Rusted Paint; Speyer's Cucullia; Lobed Plume Moth; Dark-Spotted Looper Moth; Dichomeris agonia; Buffy Dichomeris Moth; Bilobed Dichomeris Moth; Copa Dichomeris Moth; Cream-Edged Dichomeris; Indented Dichomeris; Orange-Dotted Dichomeris; Two-Spotted Dichomeris; Dichomeris levisella; Little Devil; Shining Dichomeris Moth; Dichomeris purpureofusca; Verbena Bud Moth; Epiblema desertana; Epiblema obfuscana; Bidens Borer Moth; Epiblema resumptana; Scudder's Epiblema; Sumac Leaftier; Beautiful Phaneta; Buff-Tipped Phaneta; Olivaceous Phaneta; Eucosma radiatana; Reddish Eucosma; Shaded Phaneta; The Baltimore; Wormwood Pug; Flower-Feeding Pug; Common Eupithacia; Gray Pug; Lost Sallow; Confused Eusarca; Spirea Leaftier; Dingy Cutworm; Gnorimoschema banksiella; Gnorimoschema gallaeasterella; Gnorimoschema gallaesolidaginis; Gnorimoschema salinaris; Hahncappsia marculenta; Corn Earworm Moth; Hellinsia glenni; Plain Plume Moth; Goldenrod Borer Plume Moth; Hellinsia lacteodactylus; Helvibotys helvialis; Serpentine Webworm; Bold-Feathered Grass Moth; Zigzag Herpetogramma; Small Purplish Gray; Bent-Line Gray; The Thinker; Green Leuconycta; Beet Webworm; Hitched Arches; Black Arches; Bronzed Cutworm; Cynical Quaker; Rustic Quaker; Smartweed Borer; Dark-Spotted Palthis; Seaside Golden Rod Borer; Solidaga Eucosma; Derelict Eucosma; Triangle-Backed Eucosma; Robinson's Pelochrista; Similar Eucosma; Pelochrista vagana; Variegated Cutworm; Ruby Tiger Moth; Tufted Apple-Bud Moth; Common Tan Wave; Pink-Barred Lithacodia; Goldenrod Flower Moth; Distinct Sparganothis; Sparganothis Fruitworm Moth; One-Lined Sparganothis; Yellow-Striped Armyworm Moth; Wavy-Lined Emerald; Signate Quaker; Striped Garden Caterpillar Moth; Celery Leaftier; Ornate Moth; False Crocus Geometer; Xenotemna pallorana; Spotted Cut-Worm; Greater Black-Letter Dart; Smith's Dart; Lunate Zale",
     "Gegear butterflies and other bees": 1,
@@ -10726,7 +10726,6 @@
       "Lepidoptera",
       "Specialist Bees"
     ],
-    "Native Plant recommended for bumblebees in MA": 1,
     "Pollen Source": "American Bumble Bee, Yellow-banded Bumblebee, Half-black Bumblebee, Golden Northern Bumblebee, Alice's Miner, Northern Aster Miner, Braccate Miner, Canada miner, Hairy-banded Miner, Cloudy Miner, Shiny-tailed Goldenrod Miner, Andrena (Cnemidandrena) robervalensis, Dull-tailed Goldenrod Miner, American Cellophane Bee, Eastern Aster Cellophane Bee, Eastern Spine-shouldered Cellophane Bee, Goldenrod Cellophane Bee, Beach Dune Cellophane Bee, Northeastern Pebble Bee, Orange-legged Furrow Bee, Band-footed Sweat Bee, Wide-mouthed Sweat Bee, Bristle Sweat Bee, White-haired Golden Sweat Bee, Densely Punctured Sweat Bee, Hairy Metallic-Sweat Bee, Truncate Sweat Bee, Short Leafcutter Bee, Frigid Leafcutter Bee, Frugal Leafcutter Bee, Unarmed Leafcutter Bee, Hostile Leafcutter, Broad-handed Leafcutter Bee, Silver-tailed Petalcutter, Golden-tailed Leafcutter Bee, Agile Sunflower Longhorn, Tooth-vented Longhorn, Drury?s Longhorn, Dark-veined Longhorn, Eight-spotted Fairy Bee, Aestival Bare-Miner, Eastern Bare-Miner",
     "Hosted Butterflies and Moths": "Black Army Worm; Reddish Aethes; Six-Toothed Aethes; Pale-Banded Dart; Goldenrod Leaffolder; Swordsman Dart; Old Man Dart; Fall Cankerworm Moth; White-Lined Leafroller Moth; White-Spotted Sable Moth; Anania mysippusalis; Common Gray; Strawberry Leafroller; Wide-Striped Leaf Roller; Exotic Leafroller Moth; Omnivorous Leafroller Moth; Red-Banded Leafroller Moth; Narrow Bucculatrix; Bucculatrix solidaginiella; Fine-Lined Sallow; Blackberry Looper Moth; Harris' Checkerspot; Silvery Checkerspot; Oblique-Banded Leafroller Moth; Soybean Looper Moth; Chain-Dotted Geometer; Yellow-Collared Scape Moth; Clemens' Clepsis; White Triangle Tortrix; Coleophora astericola; Coleophora puberuloides; The Cobbler; White-Dotted Groundling; Goldenrod Leafminer; Sharp-Stigma Looper Moth; The Asteroid; Brown Hooded Owlet; Gray Hooded Owlet; Overlooked Paint; Rusted Paint; Speyer's Cucullia; Lobed Plume Moth; Dark-Spotted Looper Moth; Dichomeris agonia; Buffy Dichomeris Moth; Bilobed Dichomeris Moth; Copa Dichomeris Moth; Cream-Edged Dichomeris; Indented Dichomeris; Orange-Dotted Dichomeris; Two-Spotted Dichomeris; Dichomeris levisella; Little Devil; Shining Dichomeris Moth; Dichomeris purpureofusca; Verbena Bud Moth; Epiblema desertana; Epiblema obfuscana; Bidens Borer Moth; Epiblema resumptana; Scudder's Epiblema; Sumac Leaftier; Beautiful Phaneta; Buff-Tipped Phaneta; Olivaceous Phaneta; Eucosma radiatana; Reddish Eucosma; Shaded Phaneta; The Baltimore; Wormwood Pug; Flower-Feeding Pug; Common Eupithacia; Gray Pug; Lost Sallow; Confused Eusarca; Spirea Leaftier; Dingy Cutworm; Gnorimoschema banksiella; Gnorimoschema gallaeasterella; Gnorimoschema gallaesolidaginis; Gnorimoschema salinaris; Hahncappsia marculenta; Corn Earworm Moth; Hellinsia glenni; Plain Plume Moth; Goldenrod Borer Plume Moth; Hellinsia lacteodactylus; Helvibotys helvialis; Serpentine Webworm; Bold-Feathered Grass Moth; Zigzag Herpetogramma; Small Purplish Gray; Bent-Line Gray; The Thinker; Green Leuconycta; Beet Webworm; Hitched Arches; Black Arches; Bronzed Cutworm; Cynical Quaker; Rustic Quaker; Smartweed Borer; Dark-Spotted Palthis; Seaside Golden Rod Borer; Solidaga Eucosma; Derelict Eucosma; Triangle-Backed Eucosma; Robinson's Pelochrista; Similar Eucosma; Pelochrista vagana; Variegated Cutworm; Ruby Tiger Moth; Tufted Apple-Bud Moth; Common Tan Wave; Pink-Barred Lithacodia; Goldenrod Flower Moth; Distinct Sparganothis; Sparganothis Fruitworm Moth; One-Lined Sparganothis; Yellow-Striped Armyworm Moth; Wavy-Lined Emerald; Signate Quaker; Striped Garden Caterpillar Moth; Celery Leaftier; Ornate Moth; False Crocus Geometer; Xenotemna pallorana; Spotted Cut-Worm; Greater Black-Letter Dart; Smith's Dart; Lunate Zale",
     "Gegear butterflies and other bees": 1,
@@ -13012,7 +13011,6 @@
     "Key Host Plant": [
       "K"
     ],
-    "Native Plant recommended for bumblebees in MA": 1,
     "Pollen Source": "Golden Alexander Mini-Miner, Orange-legged Furrow Bee",
     "Hosted Butterflies and Moths": "Agonopterix clemensella; Common Eupithacia; Rigid Sunflower Borer; Black Swallowtail",
     "Gegear butterflies and other bees": 1,
@@ -13054,7 +13052,6 @@
     "Key Host Plant": [
       "K"
     ],
-    "Native Plant recommended for bumblebees in MA": 1,
     "Pollen Source": "Golden Alexander Mini-Miner, Orange-legged Furrow Bee",
     "Hosted Butterflies and Moths": "Agonopterix clemensella; Common Eupithacia; Rigid Sunflower Borer; Black Swallowtail",
     "Gegear butterflies and other bees": 1,
@@ -17124,6 +17121,36 @@
     ],
     "Latin name": "Nemopanthus mucronata"
   },
+  "Philadelpus coronarius": {
+    "Common name": "Sweet Mock Orange",
+    "Height": "10-12 ft",
+    "plantType": [
+      "Shrub"
+    ],
+    "Native Range": [
+      "Europe",
+      "Asia"
+    ],
+    "Autofill image paths": [
+      "philadelphus_coronarius.png"
+    ],
+    "Autofill image credits": [
+      "gardenia.net"
+    ],
+    "Sunlight": [
+      "Sun",
+      "Part Sun",
+      "Part Shade"
+    ],
+    "Moisture": [
+      "Medium"
+    ],
+    "Bloom time": [
+      "May",
+      "Jun"
+    ],
+    "Latin name": "Philadelpus coronarius"
+  },
   "Physocarpus opulifolius": {
     "Common name": "Ninebark",
     "Height": "4-9 ft",
@@ -17212,6 +17239,31 @@
       "May"
     ],
     "Latin name": "Prunus pumila"
+  },
+  "Punica granatum": {
+    "Common name": "Pomegranate",
+    "Height": "6-20 ft",
+    "plantType": [
+      "Shrub",
+      "Tree"
+    ],
+    "Native Range": [
+      "Europe",
+      "Asia"
+    ],
+    "Sunlight": [
+      "Sun"
+    ],
+    "Moisture": [
+      "Medium",
+      "Dry"
+    ],
+    "Bloom time": [
+      "May",
+      "Jun",
+      "Jul"
+    ],
+    "Latin name": "Punica granatum"
   },
   "Rhododendron arborescens": {
     "Common name": "Sweet Azalea",
