@@ -32,7 +32,11 @@
 }
 
 .tooltip {
-  /* position, bottom, left, transform set via inline style */
+  /* bottom, left and --arrow-left are set by the component */
+  position: fixed;
+  left: 0;
+  width: max-content;
+  max-width: calc(100vw - 16px);
   background: white;
   color: #374151;
   padding: 0;
@@ -49,7 +53,7 @@
   content: '';
   position: absolute;
   top: 100%;
-  left: 50%;
+  left: var(--arrow-left, 50%);
   transform: translateX(-50%);
   border: 6px solid transparent;
   border-top-color: white;
@@ -102,6 +106,11 @@
   .container {
     bottom: 5px;
     right: 5px;
+  }
+
+  .tooltip {
+    white-space: normal;
+    max-width: min(300px, calc(100vw - 16px));
   }
 
   .icon {
