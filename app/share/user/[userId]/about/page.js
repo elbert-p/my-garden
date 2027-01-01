@@ -8,7 +8,7 @@ export default function SharedProfileAboutPage() {
   if (!profile) return null;
 
   const defaultBlocks = [
-    { id: 'default-text', type: 'text', title: 'About', content: '' },
+    { id: 'default-text', type: 'text', title: 'About this profile', content: '' },
   ];
 
   const blocks = profile.about_blocks?.length > 0 ? profile.about_blocks : defaultBlocks;

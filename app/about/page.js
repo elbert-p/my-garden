@@ -5,7 +5,7 @@ import { FiPlus, FiShare2, FiEdit, FiEye, FiCheck } from 'react-icons/fi';
 import { useAuth, SHARE_INTENT_KEY } from '@/context/AuthContext';
 import {
   getProfileAboutBlocks, updateProfileAboutBlocks,
-  getProfileVisibility, updateProfileVisibility, createGarden,
+  getProfileVisibility, updateProfileVisibility, createGarden, getGardens,
 } from '@/lib/dataService';
 import { uploadImage } from '@/lib/imageStorage';
 import NavBar from '@/components/NavBar';
@@ -47,21 +47,31 @@ export default function AboutPage() {
 
   const tabs = [
     { label: 'Gardens', href: '/', active: false },
-    { label: 'About', href: '/about', active: true },
+    { label: 'About Me', href: '/about', active: true },
   ];
 
   useEffect(() => {
-    if (!isInitialized) return;
+    if (!isInitialized || isMigrating) return;
+    let cancelled = false;
     (async () => {
-      const [data, vis] = await Promise.all([
+      const [data, vis, gardens] = await Promise.all([
         getProfileAboutBlocks(user?.id),
         getProfileVisibility(user?.id),
+        getGardens(user?.id),
       ]);
+      if (cancelled) return;
+      // Hidden until the user has a garden (see the tabs on the home page).
+      // Anything already written here stays reachable, so it can be edited.
+      if (gardens.length === 0 && data.length === 0) {
+        router.replace('/');
+        return;
+      }
       setBlocks(data);
       setProfileVisibility(vis);
       setLoaded(true);
     })();
-  }, [user?.id, isInitialized]);
+    return () => { cancelled = true; };
+  }, [user?.id, isInitialized, isMigrating, router]);
 
   // After signing in via the "Share Profile" prompt, reopen the share modal.
   useEffect(() => {
@@ -86,7 +96,7 @@ export default function AboutPage() {
   };
 
   const defaultBlocks = [
-    { id: 'default-text', type: 'text', title: 'My Gardens', content: '' },
+    { id: 'default-text', type: 'text', title: 'About this profile', content: '' },
   ];
 
   const effectiveBlocks = blocks.length > 0 ? blocks : defaultBlocks;

@@ -438,9 +438,11 @@ export default function Home() {
 
   const showLoading = !isInitialized || isMigrating || isLoading;
 
+  // About Me stays hidden until the user has a garden, so it doesn't confuse
+  // new users.
   const tabs = [
     { label: 'Gardens', href: '/', active: true },
-    { label: 'About', href: '/about', active: false },
+    ...(gardens.length > 0 ? [{ label: 'About Me', href: '/about', active: false }] : []),
   ];
 
   const menuItems = [

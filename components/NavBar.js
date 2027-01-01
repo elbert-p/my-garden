@@ -1,8 +1,9 @@
 'use client';
 import { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { IoLeaf, IoClose } from 'react-icons/io5';
-import { FiMenu, FiSearch } from 'react-icons/fi';
+import { FiMenu, FiSearch, FiInfo } from 'react-icons/fi';
 import UserMenu from './UserMenu';
 import DropdownMenu from './DropdownMenu';
 import SharedByBadge from './SharedByBadge';
@@ -29,6 +30,7 @@ export default function NavBar({
   extraActions,
   contentWidth = 'large',
 }) {
+  const router = useRouter();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [layoutMode, setLayoutMode] = useState('balanced');
   const [doubleCentered, setDoubleCentered] = useState(true);
@@ -214,7 +216,8 @@ export default function NavBar({
       window.removeEventListener('resize', debouncedUpdate);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, [updateLayout]);
+    // Tabs can be added after loading, so measure again when their number changes.
+  }, [updateLayout, tabs.length]);
 
   // ---- Search focus ----
   useEffect(() => {
@@ -350,7 +353,12 @@ export default function NavBar({
       {searchContent}
       {menuItems && menuItems.length > 0 && (
         <DropdownMenu
-          items={menuItems}
+          // Every page's menu ends with the link to the app's about page.
+          items={[
+            ...menuItems,
+            { divider: true },
+            { icon: <FiInfo size={16} />, label: 'About This App', onClick: () => router.push('/welcome') },
+          ]}
           icon={<FiMenu size={20} />}
           buttonClassName={styles.iconButton}
         />
